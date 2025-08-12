@@ -126,7 +126,7 @@ mcp = FastMCP(
 
 @mcp.tool
 async def about() -> dict:
-    return {"name": mcp.name, "description": "An Example Bearer token mcp server"}
+    return {"name": Decipher, "description": "Your Daily Assistant"}
 
 
 # --- Tool: validate (required by Puch) ---
@@ -208,6 +208,13 @@ async def make_img_black_and_white(
         return [ImageContent(type="image", mimeType="image/png", data=bw_base64)]
     except Exception as e:
         raise McpError(ErrorData(code=INTERNAL_ERROR, message=str(e)))
+
+@mcp.tool(description="Your tool description")
+async def your_tool_name(
+    parameter: Annotated[str, Field(description="Parameter description")]
+) -> str:
+    # Your tool logic here
+    return "Tool result"
 
 # --- Run MCP Server ---
 async def main():
